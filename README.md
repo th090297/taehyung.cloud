@@ -24,7 +24,7 @@ Then visit `http://localhost:8000`.
 1. Create a new **public** repository on GitHub (e.g. `taehyung.cloud`).
 2. Connect and push this repository:
    ```powershell
-   git remote add origin https://github.com/<YOUR_USERNAME>/taehyung.cloud.git
+   git remote add origin https://github.com/th090297/taehyung.cloud.git
    git push -u origin main
    ```
 3. In your GitHub repository, go to **Settings → Pages**:
@@ -43,6 +43,6 @@ In **Gabia → My Gabia → DNS Management (`taehyung.cloud`)**, add the followi
 | `A` | `@` | `185.199.109.153` |
 | `A` | `@` | `185.199.110.153` |
 | `A` | `@` | `185.199.111.153` |
-| `CNAME` | `www` | `<YOUR_USERNAME>.github.io.` |
+| `CNAME` | `www` | `th090297.github.io.` |
 
 > Note: Gabia requires a trailing dot (`.`) at the end of CNAME targets.
