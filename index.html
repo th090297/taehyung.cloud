@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taehyung — Personal Website</title>
+  <meta
+    name="description"
+    content="Hi, I'm Taehyung. Welcome to my corner of the internet at taehyung.cloud."
+  />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Taehyung — Personal Website" />
+  <meta
+    property="og:description"
+    content="Hi, I'm Taehyung. Welcome to my corner of the internet at taehyung.cloud."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://taehyung.cloud/" />
+
+  <!-- Minimal inline SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%2338bdf8'%3ET%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>taehyung.cloud</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#interests">Exploring</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="menu-toggle"
+          class="icon-btn menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#about">About</a>
+      <a href="#interests">Exploring</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="status-pill reveal">
+        <span class="status-indicator" aria-hidden="true"></span>
+        <span>Building &amp; exploring from Korea</span>
+      </div>
+
+      <h1 class="hero-title reveal">
+        Hi, I'm <span class="accent">Taehyung</span>.
+      </h1>
+
+      <p class="hero-subtitle reveal">
+        Curious builder exploring AI developer tools, software, and the modern web.
+        Welcome to my personal space on the internet — a simple home for who I am,
+        what I'm learning, and what I'm building next.
+      </p>
+
+      <div class="hero-cta reveal">
+        <a href="#about" class="btn btn-primary">About me</a>
+        <!-- Replace YOUR_USERNAME with your GitHub username -->
+        <a
+          href="https://github.com/YOUR_USERNAME"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-heading reveal">
+        <span class="section-label">01 / About</span>
+        <h2>Who I am</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-card reveal">
+          <p>
+            Hello! I'm <strong>Taehyung</strong>. I enjoy digging into new technology,
+            understanding how modern developer ecosystems work, and turning ideas into
+            clean, useful things on the web.
+          </p>
+          <p>
+            Lately, I've been researching AI-assisted coding tools like Microsoft and
+            GitHub Copilot, and setting up my own corner of the internet at
+            <code>taehyung.cloud</code>.
+          </p>
+          <p class="muted-note">
+            Feel free to customize this bio anytime with your background, role, or story.
+          </p>
+        </div>
+
+        <dl class="card facts-card reveal">
+          <div class="fact-item">
+            <dt>Based in</dt>
+            <dd>South Korea</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Domain</dt>
+            <dd><code>taehyung.cloud</code></dd>
+          </div>
+          <div class="fact-item">
+            <dt>Currently into</dt>
+            <dd>AI Tools, Copilot &amp; Web</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Hosted on</dt>
+            <dd>GitHub Pages</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Interests / Exploring Section -->
+    <section id="interests" class="section container">
+      <div class="section-heading reveal">
+        <span class="section-label">02 / Exploring</span>
+        <h2>What I'm curious about</h2>
+      </div>
+
+      <div class="card-grid three-col">
+        <article class="card feature-card reveal">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h3>AI &amp; Developer Tools</h3>
+          <p>
+            Researching how AI coding assistants, agents, and platforms like GitHub
+            Copilot are reshaping how people learn and build software.
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="card-icon" aria-hidden="true">⌘</div>
+          <h3>Simple, Fast Web</h3>
+          <p>
+            Building clean, accessible websites with solid fundamentals — fast to load,
+            easy to maintain, and thoughtfully designed.
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="card-icon" aria-hidden="true">☁</div>
+          <h3>Cloud &amp; Personal Labs</h3>
+          <p>
+            Experimenting with domains, DNS, GitHub workflows, and small side projects
+            that turn curiosity into hands-on experience.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-heading reveal">
+        <span class="section-label">03 / Projects</span>
+        <h2>Selected work</h2>
+      </div>
+
+      <div class="card-grid two-col">
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <span class="tag">Live</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>taehyung.cloud</h3>
+          <p>
+            My personal website built with pure HTML, CSS, and JavaScript — deployed on
+            GitHub Pages with a custom domain.
+          </p>
+          <div class="project-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>GitHub Pages</span>
+          </div>
+        </article>
+
+        <article class="card project-card project-placeholder reveal">
+          <div class="project-top">
+            <span class="tag tag-subtle">Coming soon</span>
+            <span class="project-year">Next</span>
+          </div>
+          <h3>Next Experiment</h3>
+          <p>
+            Space reserved for upcoming projects, notes, or experiments. Stay tuned as I
+            keep building and sharing what I learn.
+          </p>
+          <div class="project-tags">
+            <span>In Progress</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="card contact-card reveal">
+        <div class="section-heading">
+          <span class="section-label">04 / Contact</span>
+          <h2>Say hello</h2>
+          <p class="contact-copy">
+            Want to connect, chat about tech, or collaborate on something interesting?
+            Reach out anytime.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <!-- Replace hello@taehyung.cloud with your preferred contact email -->
+          <a href="mailto:hello@taehyung.cloud" class="btn btn-primary">
+            Email me
+          </a>
+          <button
+            id="copy-email-btn"
+            class="btn btn-secondary"
+            type="button"
+            data-email="hello@taehyung.cloud"
+          >
+            Copy email
+          </button>
+          <!-- Replace YOUR_USERNAME with your GitHub username -->
+          <a
+            href="https://github.com/YOUR_USERNAME"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Taehyung. All rights reserved.</p>
+      <p class="footer-domain">taehyung.cloud</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
